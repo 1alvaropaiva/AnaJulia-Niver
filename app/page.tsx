@@ -1,7 +1,427 @@
 "use client"
 
-import AniversarioLandingPage from "../aniversario-landing-page"
+import type React from "react"
+import { db, collection, addDoc } from '../lib/firebaseConfig';
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import {
+  Cake,
+  Calendar,
+  Clock,
+  Gift,
+  Heart,
+  MapPin,
+  Menu,
+  Moon,
+  PartyPopper,
+  Phone,
+  Send,
+  Star,
+  Sun,
+  X,
+} from "lucide-react"
+import Image from "next/image"
+import { useEffect, useState } from "react"
 
-export default function SyntheticV0PageForDeployment() {
-  return <AniversarioLandingPage />
+export default function AniversarioLandingPage() {
+  const [nome, setNome] = useState("")
+  const [email, setEmail] = useState("")
+  const [mensagem, setMensagem] = useState("")
+  const [confirmado, setConfirmado] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isDarkMode, setIsDarkMode] = useState(true)
+
+  // Função para alternar o menu mobile
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen)
+  }
+
+  // Função para alternar entre modo claro e escuro
+  const toggleDarkMode = () => {
+    setIsDarkMode(!isDarkMode)
+  }
+
+  // Aplicar a classe 'dark' ao elemento html quando o modo escuro estiver ativado
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add("dark")
+    } else {
+      document.documentElement.classList.remove("dark")
+    }
+  }, [isDarkMode])
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+  
+    try {
+      // Adiciona os dados do formulário ao Firestore
+      await addDoc(collection(db, "confirmacoes"), {
+        nome,
+        email,
+        mensagem,
+        data: new Date().toISOString(), // Adiciona a data da confirmação
+      });
+  
+      // Atualiza o estado para mostrar a mensagem de sucesso
+      setConfirmado(true);
+    } catch (error) {
+      console.error("Erro ao enviar dados: ", error);
+      alert("Ocorreu um erro ao confirmar sua presença. Tente novamente.");
+    }
+  };
+
+  // Data do aniversário
+  const dataAniversario = new Date("2025-05-18T14:00:00")
+
+  return (
+    <div className="flex min-h-screen flex-col bg-white dark:bg-gray-900 transition-colors duration-200">
+      {/* Cabeçalho */}
+      <header className="sticky top-0 z-40 w-full border-b border-purple-200 dark:border-purple-900 bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60">
+        <div className="container flex h-16 items-center justify-between">
+          {/* Lado esquerdo: Logo e Switch */}
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Cake className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+              <span className="text-xl font-bold text-purple-600 dark:text-purple-400">Ana Júlia</span>
+            </div>
+
+            {/* Switch para modo escuro/claro */}
+            <button
+              onClick={toggleDarkMode}
+              className="p-2 rounded-full bg-purple-100 dark:bg-purple-800 text-purple-600 dark:text-purple-300"
+              aria-label={isDarkMode ? "Ativar modo claro" : "Ativar modo escuro"}
+            >
+              {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
+          </div>
+
+          {/* Menu para desktop */}
+          <nav className="hidden md:flex items-center gap-6">
+            <a
+              href="#sobre"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+            >
+              Sobre
+            </a>
+            <a
+              href="#detalhes"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+            >
+              Detalhes
+            </a>
+            <a
+              href="#rsvp"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+            >
+              Confirme sua presença
+            </a>
+          </nav>
+
+          {/* Botão de menu para mobile */}
+          <div className="flex items-center gap-4 md:hidden">
+            <button
+              className="p-2 text-purple-600 dark:text-purple-400"
+              onClick={toggleMenu}
+              aria-label="Menu"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Menu mobile */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute w-full bg-white dark:bg-gray-900 border-b border-purple-200 dark:border-purple-900 z-50">
+            <nav className="container py-4 flex flex-col space-y-4">
+              <a
+                href="#sobre"
+                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Sobre
+              </a>
+              <a
+                href="#detalhes"
+                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Detalhes
+              </a>
+              <a
+                href="#rsvp"
+                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Confirme sua presença!
+              </a>
+            </nav>
+          </div>
+        )}
+      </header>
+
+      <main className="flex-1">
+        {/* Seção Hero */}
+        <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-purple-100 to-white dark:from-purple-900 dark:to-gray-900">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center text-center space-y-4">
+              <div className="inline-block rounded-full bg-purple-100 dark:bg-purple-800 p-2 ring-2 ring-purple-400 dark:ring-purple-600">
+                <PartyPopper className="h-10 w-10 text-purple-600 dark:text-purple-400" />
+              </div>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-purple-800 dark:text-purple-300">
+                Ana Julia faz 1 aninho!
+              </h1>
+              <p className="max-w-[700px] text-purple-600 dark:text-purple-400 md:text-xl">
+                Venha celebrar conosco este momento especial!
+              </p>
+              <div className="flex flex-wrap justify-center gap-4 mt-8">
+                <div className="flex flex-col items-center p-4 w-[160px]">
+                  <Calendar className="h-8 w-8 text-purple-600 dark:text-purple-400 mb-2" />
+                  <span className="text-sm text-purple-800 dark:text-purple-300 font-medium">18 de Junho</span>
+                  <span className="text-xs text-purple-600 dark:text-purple-400">14:00h</span>
+                </div>
+
+                <div className="flex flex-col items-center p-4 w-[160px]">
+                  <MapPin className="h-8 w-8 text-purple-600 dark:text-purple-400 mb-2" />
+                  <span className="text-sm text-purple-800 dark:text-purple-300 font-medium">Salão de Festas</span>
+                  <span className="text-xs text-purple-600 dark:text-purple-400">Rua das Flores, 123</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        {/* Seção Sobre */}
+        <section id="sobre" className="w-full py-12 md:py-24 lg:py-32 dark:bg-gray-900">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
+              <div className="flex justify-center">
+                <div className="relative w-[250px] h-[250px] sm:w-[300px] sm:h-[300px] md:w-[350px] md:h-[350px] lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden border-8 border-purple-300 dark:border-purple-700">
+                  <div className="absolute inset-0 bg-purple-200 dark:bg-purple-800 flex items-center justify-center">
+                    <div style={{ width: '400px', height: '400px', borderRadius: '50%', overflow: 'hidden' }}>
+                      <Image
+                        src="/anaju.jpg"
+                        alt="Ana Julia"
+                        width={600}
+                        height={600}
+                        priority
+                        style={{ objectFit: 'cover', width: '100%', height: '100%', objectPosition: 'center' }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div className="inline-block rounded-lg bg-purple-100 dark:bg-purple-800 px-3 py-1 text-sm text-purple-800 dark:text-purple-300">
+                  Nossa princesa
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter text-purple-800 dark:text-purple-300 md:text-4xl">
+                  Um ano de alegria e amor!
+                </h2>
+                <p className="text-purple-600 dark:text-purple-400 md:text-lg">
+                  Há um ano, nossa pequena Ana Julia chegou para iluminar nossas vidas. Cada sorriso, cada descoberta,
+                  cada momento tem sido uma bênção. Agora, queremos compartilhar essa felicidade com todos que fazem
+                  parte da nossa história.
+                </p>
+                <div className="flex gap-2">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className="h-6 w-6 fill-purple-400 dark:fill-purple-600 text-purple-400 dark:text-purple-600"
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Seção Detalhes */}
+        <section id="detalhes" className="w-full py-12 md:py-24 lg:py-32 bg-purple-50 dark:bg-gray-800">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-purple-100 dark:bg-purple-800 px-3 py-1 text-sm text-purple-800 dark:text-purple-300">
+                  Detalhes da Festa
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter text-purple-800 dark:text-purple-300 md:text-4xl/tight">
+                  Venha se divertir conosco!
+                </h2>
+                <p className="max-w-[900px] text-purple-600 dark:text-purple-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Preparamos uma festa especial para celebrar o primeiro aninho da Ana Julia.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <Card className="bg-white dark:bg-gray-800 border-purple-200 dark:border-purple-800">
+                <CardContent className="p-6 flex flex-col items-center text-center space-y-4">
+                  <div className="rounded-full bg-purple-100 dark:bg-purple-900 p-3">
+                    <Cake className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-purple-800 dark:text-purple-300">Bolo e Doces</h3>
+                  <p className="text-purple-600 dark:text-purple-400">
+                    Deliciosos doces, bolo temático e muitas guloseimas para adoçar o dia.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white dark:bg-gray-800 border-purple-200 dark:border-purple-800">
+                <CardContent className="p-6 flex flex-col items-center text-center space-y-4">
+                  <div className="rounded-full bg-purple-100 dark:bg-purple-900 p-3">
+                    <Gift className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-purple-800 dark:text-purple-300">Presentes</h3>
+                  <p className="text-purple-600 dark:text-purple-400">
+                    Se desejar presentear, Ana Julia usa tamanho 1 ano. Sugestões: roupas, brinquedos educativos ou
+                    livros infantis.
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="bg-white dark:bg-gray-800 border-purple-200 dark:border-purple-800 sm:col-span-2 lg:col-span-1">
+                <CardContent className="p-6 flex flex-col items-center text-center space-y-4">
+                  <div className="rounded-full bg-purple-100 dark:bg-purple-900 p-3">
+                    <Heart className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                  </div>
+                  <h3 className="text-xl font-bold text-purple-800 dark:text-purple-300">Lembrancinhas</h3>
+                  <p className="text-purple-600 dark:text-purple-400">
+                    Preparamos lembrancinhas especiais para que todos levem um pouquinho dessa alegria para casa.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+            <div className="mt-12 text-center">
+              <div className="inline-block rounded-lg bg-purple-100 dark:bg-purple-800 px-4 py-2 text-purple-800 dark:text-purple-300">
+                <div className="flex items-center gap-2">
+                  <MapPin className="h-5 w-5" />
+                  <span>Como chegar: Rua das Flores, 123 - Centro</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Seção Galeria */}
+        <section className="w-full py-12 md:py-24 lg:py-32 dark:bg-gray-900">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
+              <div className="space-y-2">
+                <div className="inline-block rounded-lg bg-purple-100 dark:bg-purple-800 px-3 py-1 text-sm text-purple-800 dark:text-purple-300">
+                  Momentos Especiais
+                </div>
+                <h2 className="text-3xl font-bold tracking-tighter text-purple-800 dark:text-purple-300 md:text-4xl/tight">
+                  Um ano de memórias
+                </h2>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((item) => (
+                <div
+                  key={item}
+                  className="aspect-square overflow-hidden rounded-lg border-2 border-purple-200 dark:border-purple-800"
+                >
+                  <Image
+                    src={`/anaju.jpg?height=300&width=300&text=Foto ${item}`}
+                    alt={`Foto ${item}`}
+                    width={300}
+                    height={300}
+                    className="h-full w-full object-cover transition-all hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Seção FORM */}
+        <section id="rsvp" className="w-full py-12 md:py-24 lg:py-32 bg-purple-50 dark:bg-gray-800">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <h2 className="text-3xl font-bold tracking-tighter text-purple-800 dark:text-purple-300 md:text-4xl/tight">
+                  Confirme sua presença
+                </h2>
+                <p className="max-w-[600px] text-purple-600 dark:text-purple-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  Por favor, confirme sua presença até o dia xx/xx/2025 para que possamos organizar tudo com carinho.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto max-w-md space-y-4 mt-8">
+              {confirmado ? (
+                <Card className="bg-white dark:bg-gray-800 border-purple-200 dark:border-purple-800">
+                  <CardContent className="p-6 flex flex-col items-center text-center space-y-4">
+                    <div className="rounded-full bg-purple-100 dark:bg-purple-900 p-3">
+                      <PartyPopper className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                    </div>
+                    <h3 className="text-xl font-bold text-purple-800 dark:text-purple-300">Presença Confirmada!</h3>
+                    <p className="text-purple-600 dark:text-purple-400">
+                      Obrigado por confirmar sua presença! Estamos ansiosos para celebrar com você.
+                    </p>
+                  </CardContent>
+                </Card>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-2">
+                    <label htmlFor="nome" className="text-sm font-medium text-purple-800 dark:text-purple-300">
+                      Nome
+                    </label>
+                    <Input
+                      id="nome"
+                      placeholder="Seu nome"
+                      value={nome}
+                      onChange={(e) => setNome(e.target.value)}
+                      required
+                      className="border-purple-200 dark:border-purple-800 focus:border-purple-400 dark:focus:border-purple-600 focus:ring-purple-400 dark:focus:ring-purple-600 dark:bg-gray-700 dark:text-white"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="email" className="text-sm font-medium text-purple-800 dark:text-purple-300">
+                      Email
+                    </label>
+                    <Input
+                      id="email"
+                      type="email"
+                      placeholder="seu.email@exemplo.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="border-purple-200 dark:border-purple-800 focus:border-purple-400 dark:focus:border-purple-600 focus:ring-purple-400 dark:focus:ring-purple-600 dark:bg-gray-700 dark:text-white"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <label htmlFor="mensagem" className="text-sm font-medium text-purple-800 dark:text-purple-300">
+                      Mensagem (opcional)
+                    </label>
+                    <Textarea
+                      id="mensagem"
+                      placeholder="Deixe uma mensagem para a aniversariante"
+                      value={mensagem}
+                      onChange={(e) => setMensagem(e.target.value)}
+                      className="border-purple-200 dark:border-purple-800 focus:border-purple-400 dark:focus:border-purple-600 focus:ring-purple-400 dark:focus:ring-purple-600 dark:bg-gray-700 dark:text-white"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    className="w-full bg-purple-600 hover:bg-purple-700 text-white dark:bg-purple-700 dark:hover:bg-purple-600"
+                  >
+                    <Send className="mr-2 h-4 w-4" /> Confirmar Presença
+                  </Button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Rodapé */}
+      <footer className="w-full border-t border-purple-200 dark:border-purple-900 bg-white dark:bg-gray-900 py-6">
+        <div className="container px-4 md:px-6">
+          <div className="flex flex-col items-center justify-center gap-4 text-center">
+            <div className="flex items-center gap-2">
+              <Cake className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+            </div>
+            <p className="text-sm text-purple-600 dark:text-purple-400">&copy; Ana Júlia - Todos os direitos reservados</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
 }
