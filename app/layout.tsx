@@ -3,7 +3,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Ana Júlia',
-  description: 'Created with v0',
+  description: 'Meu primeiro aniversário',
   generator: 'v0.dev',
   icons: {
     icon: '/cake.png', 
