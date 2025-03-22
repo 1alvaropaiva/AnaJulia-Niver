@@ -3,7 +3,7 @@
  * Este arquivo contém toda a estrutura e funcionalidade da landing page
  */
 
-"use client" // Indica que este é um componente do lado do cliente
+"use client" 
 
 import type React from "react"
 import { db, collection, addDoc } from '../lib/firebaseConfig'; // Configuração do Firebase
