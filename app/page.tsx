@@ -1,8 +1,13 @@
-"use client"
+/**
+ * Página principal do site de aniversário da Ana Julia
+ * Este arquivo contém toda a estrutura e funcionalidade da landing page
+ */
+
+"use client" // Indica que este é um componente do lado do cliente
 
 import type React from "react"
-import { db, collection, addDoc } from '../lib/firebaseConfig';
-import { Button } from "@/components/ui/button"
+import { db, collection, addDoc } from '../lib/firebaseConfig'; // Configuração do Firebase
+import { Button } from "@/components/ui/button" // Componentes de UI personalizados
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -21,17 +26,23 @@ import {
   Star,
   Sun,
   X,
-} from "lucide-react"
-import Image from "next/image"
-import { useEffect, useState } from "react"
+} from "lucide-react" // Ícones utilizados na interface
+import Image from "next/image" // Componente de imagem otimizado do Next.js
+import { useEffect, useState } from "react" // Hooks do React
 
+/**
+ * Componente principal da landing page
+ * Contém toda a estrutura e funcionalidade da página
+ */
 export default function AniversarioLandingPage() {
-  const [nome, setNome] = useState("")
-  const [email, setEmail] = useState("")
-  const [mensagem, setMensagem] = useState("")
-  const [confirmado, setConfirmado] = useState(false)
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isDarkMode, setIsDarkMode] = useState(false)
+  // Estados para gerenciar o formulário e a interface
+  const [nome, setNome] = useState("") // Nome do convidado
+  const [email, setEmail] = useState("") // Email do convidado
+  const [mensagem, setMensagem] = useState("") // Mensagem opcional
+  const [confirmado, setConfirmado] = useState(false) // Status da confirmação
+  const [isMenuOpen, setIsMenuOpen] = useState(false) // Estado do menu mobile
+  const [isDarkMode, setIsDarkMode] = useState(false) // Estado do modo escuro
+  const [mounted, setMounted] = useState(false) // Estado para controlar a montagem do componente
 
   // Função para alternar o menu mobile
   const toggleMenu = () => {
@@ -40,18 +51,36 @@ export default function AniversarioLandingPage() {
 
   // Função para alternar entre modo claro e escuro
   const toggleDarkMode = () => {
-    setIsDarkMode(!isDarkMode)
+    const newDarkMode = !isDarkMode
+    setIsDarkMode(newDarkMode)
+    localStorage.setItem('darkMode', JSON.stringify(newDarkMode))
   }
 
-  // Aplicar a classe 'dark' ao elemento html quando o modo escuro estiver ativado
+  // Efeito para controlar a montagem do componente e carregar preferências
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark")
-    } else {
-      document.documentElement.classList.remove("dark")
+    setMounted(true)
+    // Carrega a preferência do modo escuro do localStorage
+    const savedDarkMode = localStorage.getItem('darkMode')
+    if (savedDarkMode !== null) {
+      setIsDarkMode(JSON.parse(savedDarkMode))
     }
-  }, [isDarkMode])
+  }, [])
 
+  // Efeito para aplicar a classe 'dark' ao elemento html quando o modo escuro estiver ativado
+  useEffect(() => {
+    if (mounted) {
+      if (isDarkMode) {
+        document.documentElement.classList.add("dark")
+      } else {
+        document.documentElement.classList.remove("dark")
+      }
+    }
+  }, [isDarkMode, mounted])
+
+  /**
+   * Função para processar o envio do formulário
+   * Salva os dados no Firestore e atualiza o estado da interface
+   */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
   
@@ -76,13 +105,17 @@ export default function AniversarioLandingPage() {
   const dataAniversario = new Date("2025-05-18T14:00:00")
 
   return (
+    // Estrutura principal da página
     <div className="flex min-h-screen flex-col bg-white dark:bg-gray-900 transition-colors duration-200">
-      {/* Cabeçalho */}
+      {/* Cabeçalho com navegação */}
       <header className="sticky top-0 z-40 w-full border-b border-purple-200 dark:border-purple-900 bg-white/95 dark:bg-gray-900/95 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60">
         <div className="container flex h-16 items-center justify-between">
           {/* Lado esquerdo: Logo e Switch */}
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2">
+            <div 
+              className="flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform duration-300"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
               <Cake className="h-6 w-6 text-purple-700 dark:text-purple-500" />
               <span className="text-xl font-bold text-purple-700 dark:text-purple-500">Ana Júlia</span>
             </div>
@@ -90,10 +123,12 @@ export default function AniversarioLandingPage() {
             {/* Switch para modo escuro/claro */}
             <button
               onClick={toggleDarkMode}
-              className="p-2 rounded-full bg-purple-200 dark:bg-purple-900 text-purple-700 dark:text-purple-400"
+              className="p-2 rounded-full bg-purple-200 dark:bg-purple-900 text-purple-700 dark:text-purple-400 
+                       transition-all duration-300 ease-in-out hover:scale-110 hover:bg-purple-300 dark:hover:bg-purple-800
+                       focus:outline-none focus:ring-2 focus:ring-purple-500 dark:focus:ring-purple-400"
               aria-label={isDarkMode ? "Ativar modo claro" : "Ativar modo escuro"}
             >
-              {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {mounted && (isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />)}
             </button>
           </div>
 
@@ -101,19 +136,31 @@ export default function AniversarioLandingPage() {
           <nav className="hidden md:flex items-center gap-6">
             <a
               href="#sobre"
-              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400"
+              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               Sobre
             </a>
             <a
               href="#detalhes"
-              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400"
+              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('detalhes')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               Detalhes
             </a>
             <a
               href="#rsvp"
-              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400"
+              className="text-sm font-medium text-purple-700 dark:text-purple-500 hover:text-purple-900 dark:hover:text-purple-400 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('rsvp')?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
               Confirme sua presença
             </a>
@@ -132,37 +179,52 @@ export default function AniversarioLandingPage() {
         </div>
 
         {/* Menu mobile */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute w-full bg-white dark:bg-gray-900 border-b border-purple-200 dark:border-purple-900 z-50">
-            <nav className="container py-4 flex flex-col space-y-4">
-              <a
-                href="#sobre"
-                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Sobre
-              </a>
-              <a
-                href="#detalhes"
-                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Detalhes
-              </a>
-              <a
-                href="#rsvp"
-                className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Confirme sua presença!
-              </a>
-            </nav>
-          </div>
-        )}
+        <div 
+          className={`md:hidden absolute w-full bg-white dark:bg-gray-900 border-b border-purple-200 dark:border-purple-900 z-50 
+                     transform transition-all duration-300 ease-in-out ${
+                       isMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
+                     }`}
+        >
+          <nav className="container py-4 flex flex-col space-y-4">
+            <a
+              href="#sobre"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' });
+                setIsMenuOpen(false);
+              }}
+            >
+              Sobre
+            </a>
+            <a
+              href="#detalhes"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('detalhes')?.scrollIntoView({ behavior: 'smooth' });
+                setIsMenuOpen(false);
+              }}
+            >
+              Detalhes
+            </a>
+            <a
+              href="#rsvp"
+              className="text-sm font-medium text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 transition-colors duration-300 hover:scale-105"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById('rsvp')?.scrollIntoView({ behavior: 'smooth' });
+                setIsMenuOpen(false);
+              }}
+            >
+              Confirme sua presença!
+            </a>
+          </nav>
+        </div>
       </header>
 
       <main className="flex-1">
-        {/* Seção Hero */}
+        {/* Seção Hero com informações principais */}
         <section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-purple-200 to-white dark:from-purple-900 dark:to-gray-900">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center text-center space-y-4">
@@ -175,7 +237,7 @@ export default function AniversarioLandingPage() {
               <p className="max-w-[700px] text-purple-700 dark:text-purple-500 md:text-xl">
                 Venha celebrar conosco este momento especial!
               </p>
-              <div className="flex flex-wrap justify-center gap-4 mt-8">
+              <div className="flex flex-row sm:flex-wrap justify-center gap-4 mt-8">
                 <div className="flex flex-col items-center p-4 w-[160px]">
                   <Calendar className="h-8 w-8 text-purple-700 dark:text-purple-500 mb-2" />
                   <span className="text-sm text-purple-900 dark:text-purple-400 font-medium">18 de Maio</span>
@@ -191,7 +253,8 @@ export default function AniversarioLandingPage() {
             </div>
           </div>
         </section>
-        {/* Seção Sobre */}
+
+        {/* Seção Sobre com foto e descrição */}
         <section id="sobre" className="w-full py-12 md:py-24 lg:py-32 dark:bg-gray-900">
           <div className="container px-4 md:px-6">
             <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
@@ -237,7 +300,7 @@ export default function AniversarioLandingPage() {
           </div>
         </section>
 
-        {/* Seção Detalhes */}
+        {/* Seção Detalhes com informações da festa */}
         <section id="detalhes" className="w-full py-12 md:py-24 lg:py-32 dark:bg-gray-900">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -341,7 +404,7 @@ export default function AniversarioLandingPage() {
           </div>
         </section>
 
-        {/* Seção FORM */}
+        {/* Seção RSVP com formulário de confirmação */}
         <section id="rsvp" className="w-full py-12 md:py-24 lg:py-32 bg-purple-50 dark:bg-gray-800">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
@@ -350,7 +413,7 @@ export default function AniversarioLandingPage() {
                   Confirme sua presença
                 </h2>
                 <p className="max-w-[600px] text-purple-700 dark:text-purple-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Por favor, confirme sua presença até o dia xx/xx/2025 para que possamos organizar tudo com carinho.
+                  Por favor, confirme sua presença até o dia 01/05/2025 para que possamos organizar tudo com carinho.
                 </p>
               </div>
             </div>
