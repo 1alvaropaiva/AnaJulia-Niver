@@ -1,5 +1,5 @@
 /**
- * Página principal do site de aniversário da Ana Julia
+ * Página principal do site de aniversário da Ana Júlia
  * Este arquivo contém toda a estrutura e funcionalidade da landing page
  */
 
@@ -232,7 +232,7 @@ export default function AniversarioLandingPage() {
                 <PartyPopper className="h-10 w-10 text-purple-700 dark:text-purple-500" />
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter text-purple-900 dark:text-purple-400">
-                Ana Julia faz 1 aninho!
+                Ana Júlia faz 1 aninho!
               </h1>
               <p className="max-w-[700px] text-purple-700 dark:text-purple-500 md:text-xl">
                 Venha celebrar conosco este momento especial!
@@ -264,7 +264,7 @@ export default function AniversarioLandingPage() {
                     <div style={{ width: '100%', height: '100%', borderRadius: '50%', overflow: 'hidden' }}>
                       <Image
                         src="/anaju.jpg"
-                        alt="Ana Julia"
+                        alt="Ana Júlia"
                         fill
                         sizes="(max-width: 640px) 250px, (max-width: 768px) 300px, (max-width: 1024px) 350px, 400px"
                         priority
@@ -283,7 +283,7 @@ export default function AniversarioLandingPage() {
                   Um ano de alegria e amor!
                 </h2>
                 <p className="text-purple-700 dark:text-purple-500 md:text-lg">
-                  Há um ano, nossa pequena Ana Julia chegou para iluminar nossas vidas. Cada sorriso, cada descoberta,
+                  Há um ano, nossa pequena Ana Júlia chegou para iluminar nossas vidas. Cada sorriso, cada descoberta,
                   cada momento tem sido uma bênção. Agora, queremos compartilhar essa felicidade com todos que fazem
                   parte da nossa história.
                 </p>
@@ -312,7 +312,7 @@ export default function AniversarioLandingPage() {
                   Venha se divertir conosco!
                 </h2>
                 <p className="max-w-[900px] text-purple-700 dark:text-purple-500 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Preparamos uma festa especial para celebrar o primeiro aninho da Ana Julia.
+                  Preparamos uma festa especial para celebrar o primeiro aninho da Ana Júlia.
                 </p>
               </div>
             </div>
@@ -335,7 +335,7 @@ export default function AniversarioLandingPage() {
                   </div>
                   <h3 className="text-xl font-bold text-purple-900 dark:text-purple-400">Presentes</h3>
                   <p className="text-purple-700 dark:text-purple-500 flex-grow">
-                    Se desejar presentear, Ana Julia usa tamanho 1 ano. Sugestões: roupas, brinquedos educativos ou
+                    Se desejar presentear, Ana Júlia usa tamanho 1 ano. Sugestões: roupas, brinquedos educativos ou
                     livros infantis.
                   </p>
                 </CardContent>
@@ -378,14 +378,14 @@ export default function AniversarioLandingPage() {
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4">
               {[
-                { src: '/anaju.jpg', alt: 'Ana Julia 1' },
-                { src: '/anaju2.jpg', alt: 'Ana Julia 2' },
-                { src: '/anaju3.jpg', alt: 'Ana Julia 3' },
-                { src: '/anaju4.jpg', alt: 'Ana Julia 4' },
-                { src: '/anaju5.jpg', alt: 'Ana Julia 5' },
-                { src: '/anaju6.jpg', alt: 'Ana Julia 6' },
-                { src: '/anaju7.jpg', alt: 'Ana Julia 7' },
-                { src: '/anaju8.jpg', alt: 'Ana Julia 8' }
+                { src: '/juju01.jpeg', alt: 'Ana Julia 1' },
+                { src: '/juju02.jpeg', alt: 'Ana Julia 2' },
+                { src: '/juju03.jpeg', alt: 'Ana Julia 3' },
+                { src: '/juju04.jpeg', alt: 'Ana Julia 4' },
+                { src: '/juju05.jpeg', alt: 'Ana Julia 5' },
+                { src: '/juju06.jpeg', alt: 'Ana Julia 6' },
+                { src: '/juju07.jpeg', alt: 'Ana Julia 7' },
+                { src: '/juju08.jpeg', alt: 'Ana Julia 8' }
               ].map((foto, index) => (
                 <div
                   key={index}
@@ -404,7 +404,7 @@ export default function AniversarioLandingPage() {
           </div>
         </section>
 
-        {/* Seção RSVP com formulário de confirmação */}
+        {/* Seção formulário de confirmação */}
         <section id="rsvp" className="w-full py-12 md:py-24 lg:py-32 bg-purple-50 dark:bg-gray-800">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">

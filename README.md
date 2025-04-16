@@ -49,12 +49,12 @@ Uma landing page moderna e responsiva desenvolvida para celebrar o primeiro aniv
 
 ```
 ├── app/                    # Diretório principal da aplicação
-│   ├── layout.tsx         # Layout base
-│   └── page.tsx           # Página principal
-├── components/            # Componentes reutilizáveis
-├── lib/                   # Utilitários e configurações
-├── public/               # Arquivos estáticos
-└── styles/               # Estilos globais
+│   ├── layout.tsx          # Layout base
+│   └── page.tsx            # Página principal
+├── components/             # Componentes reutilizáveis
+├── lib/                    # Utilitários e configurações
+├── public/                 # Arquivos estáticos
+└── styles/                 # Estilos globais
 ```
 
 ## 🌟 Destaques do Projeto
