@@ -1,13 +1,12 @@
 # Landing Page de Aniversário - Ana Júlia
 
-Uma landing page moderna e responsiva desenvolvida para celebrar o primeiro aniversário da Ana Júlia. O projeto implementa funcionalidades avançadas de frontend e backend, oferecendo uma experiência interativa e personalizada para os convidados.
+Uma landing page moderna e responsiva desenvolvida para celebrar o primeiro aniversário da Ana Júlia. O projeto implementa funcionalidades frontend e BaaS (Firebase), oferecendo uma experiência interativa e personalizada para os convidados.
 
 ## 🚀 Funcionalidades
 
 - **Design Responsivo**: Interface adaptativa para todos os dispositivos
 - **Modo Escuro/Claro**: Alternância suave entre temas
 - **Formulário de Confirmação**: Sistema de RSVP integrado com Firebase
-- **Notificações por Email**: Envio automático de confirmações via Firebase Functions
 - **Galeria de Fotos**: Exibição de momentos especiais
 - **Animações Suaves**: Transições e interações fluidas
 - **Navegação Intuitiva**: Menu responsivo com scroll suave
@@ -25,7 +24,6 @@ Uma landing page moderna e responsiva desenvolvida para celebrar o primeiro aniv
 ### Backend
 - **Firebase**:
   - Firestore: Banco de dados em tempo real
-  - Firebase Functions: Funções serverless
 
 ### Ferramentas de Desenvolvimento
 - ESLint: Linting de código
@@ -49,20 +47,18 @@ Uma landing page moderna e responsiva desenvolvida para celebrar o primeiro aniv
 
 ```
 ├── app/                    # Diretório principal da aplicação
+│   ├── globals.css         # CSS global
 │   ├── layout.tsx          # Layout base
 │   └── page.tsx            # Página principal
 ├── components/             # Componentes reutilizáveis
 ├── lib/                    # Utilitários e configurações
-├── public/                 # Arquivos estáticos
-└── styles/                 # Estilos globais
+└── public/                 # Fotos
 ```
 
 ## 🌟 Destaques do Projeto
 
 - Implementação de design system consistente
 - Sistema de confirmação de presença em tempo real
-- Notificações automáticas por email
 - Interface adaptativa e moderna
 - Otimização de performance
 - Código limpo e bem organizado
-- Documentação detalhada
